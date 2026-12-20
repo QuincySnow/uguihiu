@@ -1,0 +1,13 @@
+# Build output
+build/
+dist/*.idsig
+*.iml
+.idea/
+.gradle/
+local.properties
+
+# Local tooling / review artifacts (not part of the app)
+.opencode/
+.claude/
+.gemini/
+.unslop-anything/

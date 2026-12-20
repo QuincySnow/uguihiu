@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">守时锁</string>
+    <string name="tagline">到点只留白名单，其他全部打不开。</string>
+    <string name="section_window">锁定时段</string>
+    <string name="label_start">开始</string>
+    <string name="label_end">结束</string>
+    <string name="window_note">每天重复，可跨午夜（如 22:00 – 07:00）；时段内启用会立即锁定。</string>
+    <string name="section_allowed">到点后允许</string>
+    <string name="section_mode">当前模式</string>
+    <string name="btn_enable">启用守护</string>
+    <string name="btn_disable">停止守护</string>
+    <string name="footer">无网络权限，不收集数据，没有提前解锁</string>
+    <string name="badge_hard">硬锁已激活</string>
+    <string name="badge_soft">普通模式</string>
+    <string name="mode_hard_title">Device Owner 硬锁</string>
+    <string name="mode_hard_desc">锁定期间不能进设置、不能卸载、不能改时间、不能进安全模式，USB 调试关闭；到点自动解除。</string>
+    <string name="mode_soft_title">普通模式（可被绕过）</string>
+    <string name="mode_soft_desc">通过无障碍服务拦截非白名单应用。安全模式、强行停止、卸载仍可绕过；需要真正防绕过请激活硬锁。</string>
+    <string name="btn_hard_help">查看硬锁激活步骤</string>
+    <string name="btn_hard_info">查看硬锁说明</string>
+    <string name="btn_open_accessibility">去开启无障碍服务</string>
+
+    <string name="app_wechat">微信</string>
+    <string name="app_phone">电话</string>
+    <string name="app_contacts">联系人</string>
+    <string name="app_camera">相机</string>
+    <string name="not_installed">未安装</string>
+    <string name="allow_row_state_on">已允许，点按切换</string>
+    <string name="allow_row_state_off">不允许，点按切换</string>
+    <string name="same_time_error">开始和结束时间不能相同</string>
+    <string name="stopped_toast">已停止守护</string>
+
+    <string name="lock_tag">守时锁 · 锁定中</string>
+    <string name="lock_countdown_default">00:00:00</string>
+    <string name="lock_available_title">现在只能用</string>
+    <string name="lock_footer">到点自动解锁，不可提前退出</string>
+    <string name="lock_subtitle">%1$s 自动解锁</string>
+    <string name="lock_empty">白名单里没有可用应用\n到点后只能等待结束</string>
+    <string name="tile_open">%1$s，打开</string>
+    <string name="tile_missing">%1$s，未安装</string>
+
+    <string name="notif_channel_name">守护状态</string>
+    <string name="notif_channel_desc">显示守时锁正在运行以及锁定状态</string>
+    <string name="notif_title_idle">守时锁 · 守护中</string>
+    <string name="notif_text_idle">每天 %1$s–%2$s 自动锁定</string>
+    <string name="notif_title_locked">守时锁 · 锁定中</string>
+    <string name="notif_text_locked">%1$s 自动解锁 · 仅白名单可用</string>
+
+    <string name="accessibility_label">守时锁 · 普通模式拦截</string>
+    <string name="accessibility_description">普通模式下，锁定期间检测前台应用；若不是白名单应用，就显示全屏锁定层，阻止继续使用。</string>
+    <string name="device_admin_description">守时锁硬锁管理：用于 Device Owner 锁定、白名单与解除。</string>
+
+    <string name="dlg_need_accessibility_title">需要无障碍服务</string>
+    <string name="dlg_need_accessibility_msg">普通模式靠无障碍服务拦截非白名单应用。点“去开启”，在列表里打开“守时锁”，返回后再点“启用守护”。\n\n普通模式仍可被安全模式、强行停止或卸载绕过；需要真正防绕过请激活硬锁。</string>
+    <string name="dlg_go_enable">去开启</string>
+    <string name="dlg_cancel">取消</string>
+    <string name="dlg_ok">知道了</string>
+    <string name="dlg_copy_cmd">复制命令</string>
+    <string name="cmd_copied">已复制</string>
+    <string name="cmd_copy_failed">复制失败</string>
+
+    <string name="dlg_hard_title">硬锁已激活</string>
+    <string name="dlg_hard_msg">本机已由“守时锁”作为 Device Owner 管理。\n\n锁定期间：\n· 只能使用勾选的白名单应用\n· 无法进入设置、最近任务或通知栏\n· 无法卸载、强行停止或清除数据\n· 无法进入安全模式、修改系统时间或添加用户\n· USB 调试被关闭\n\n结束时间到后自动全部解除，锁定期间没有提前解锁。\n\n无法防止：物理按键进入 Recovery / fastboot 刷机或清除数据。</string>
+    <string name="dlg_hard_soft_title">硬锁激活步骤（一次性）</string>
+    <string name="dlg_hard_soft_msg">硬锁 = Device Owner + Lock Task，需要电脑执行一次 adb，且手机通常要先恢复出厂并跳过所有账号登录（否则会报 Not allowed to set the device owner）。\n\n步骤：\n1. 备份数据并恢复出厂；开机时跳过 Wi‑Fi 与所有账号登录。\n2. 设置里连续点“版本号”开启开发者选项，打开 USB 调试。\n3. 数据线连电脑，执行：\n\nadb shell dpm set-device-owner com.uguihiu.lock/.LockAdminReceiver\n\n4. 看到 Success 后打开“守时锁”，顶部显示“硬锁已激活”即可。\n\n普通模式限制：靠无障碍服务盖全屏遮罩，安全模式、强行停止、卸载、撤销无障碍都能绕过。\n\n硬锁也防不了：物理 Recovery / fastboot 刷机或清除数据。\n\n移除硬锁（结束锁定后）：\nadb shell dpm remove-active-admin com.uguihiu.lock/.LockAdminReceiver</string>
+    <string name="adb_command">adb shell dpm set-device-owner com.uguihiu.lock/.LockAdminReceiver</string>
+</resources>

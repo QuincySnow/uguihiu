@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0F141A</color>
+    <color name="surface">#18202A</color>
+    <color name="text_primary">#F2F5F8</color>
+    <color name="text_secondary">#B9C2CE</color>
+    <color name="text_tertiary">#98A4B3</color>
+    <color name="accent">#6EE7B7</color>
+    <color name="accent_pressed">#49C998</color>
+    <color name="accent_soft">#173B33</color>
+    <color name="button_primary">#6EE7B7</color>
+    <color name="on_primary">#08221B</color>
+    <color name="ripple_primary">#33000000</color>
+    <color name="divider">#26303B</color>
+    <color name="button_secondary">#222C37</color>
+    <color name="button_secondary_pressed">#2C3845</color>
+    <color name="chip_ok_bg">#173B33</color>
+    <color name="chip_ok_text">#8DF0C5</color>
+    <color name="chip_warn_bg">#3B2E16</color>
+    <color name="chip_warn_text">#FFD48A</color>
+</resources>
