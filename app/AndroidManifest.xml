@@ -27,7 +27,8 @@
             <action android:name="android.intent.action.VIEW" />
             <data
                 android:scheme="content"
-                android:host="contacts" />
+                android:host="com.android.contacts"
+                android:mimeType="vnd.android.cursor.dir/contact" />
         </intent>
         <intent>
             <action android:name="android.media.action.STILL_IMAGE_CAMERA" />

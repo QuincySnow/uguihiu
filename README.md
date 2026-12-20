@@ -40,7 +40,8 @@
 
 - Lock Task 只允许本应用与白名单应用；HOME 键固定回锁定页，关闭最近任务、通知栏、控制中心/关机菜单与键盘锁。
 - 用户限制：禁止安全模式、恢复出厂、添加用户、修改日期时间、应用管理（卸载/强行停止/清除数据）、安装未知来源、USB 调试。
-- 白名单解析：官方微信 `com.tencent.mm`、系统默认拨号器、系统联系人应用、系统相机；另允许运行权限弹窗（permissioncontroller）以及在勾选电话时的系统电话/来电/紧急呼叫界面，避免白名单应用首次授权或来电被遮罩挡住。
+- 白名单解析：官方微信 `com.tencent.mm`、系统默认拨号器（`ACTION_DIAL`）、系统联系人（`ACTION_VIEW` + MIME `vnd.android.cursor.dir/contact`，优先 contacts 包，避免落到 IntentResolver）、系统相机（`STILL_IMAGE_CAMERA`）；另允许运行权限弹窗（permissioncontroller）以及在勾选电话时的系统电话/来电/紧急呼叫界面，避免白名单应用首次授权或来电被遮罩挡住。
+- 部分 OEM（如 vivo/iQOO）把“电话”和“联系人”合并在同一个包 `com.android.contacts` 里：两者会显示为两个入口并分别启动拨号盘和联系人，但白名单按包放行，**勾选其中任意一个就会同时放行该包的电话与联系人**。在已连接的 vivo V2352A 上实测：电话=`com.android.contacts/com.android.dialer.BBKTwelveKeyDialer`，联系人=`com.android.contacts/.activity.PeopleActivity`，相机=`com.android.camera/.GoogleAppTransitCameraActivity`，微信=`com.tencent.mm`。
 - 结束时清除上述全部限制，把默认桌面重新固定回原来的桌面并返回。
 
 注意事项与无法防止的情况：

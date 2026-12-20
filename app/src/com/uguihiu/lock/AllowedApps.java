@@ -50,7 +50,7 @@ public final class AllowedApps {
             case PHONE:
                 return resolvePhone(c, pm);
             case CONTACTS:
-                return resolveExplicit(pm, new Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI));
+                return resolveContacts(pm);
             case CAMERA: {
                 Target camera = resolveExplicit(pm, new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
                 return camera != null ? camera : resolveExplicit(pm, new Intent(MediaStore.ACTION_IMAGE_CAPTURE));
@@ -74,18 +74,47 @@ public final class AllowedApps {
         return resolveExplicit(pm, new Intent(Intent.ACTION_DIAL));
     }
 
+    /**
+     * Some OEMs (e.g. vivo) merge Phone and Contacts into com.android.contacts, and a bare
+     * ACTION_VIEW content URI resolves to IntentResolver/browsers. Request the contacts MIME type
+     * and prefer a candidate from a contacts package.
+     */
+    private static Target resolveContacts(PackageManager pm) {
+        Intent view = new Intent(Intent.ACTION_VIEW)
+                .setDataAndType(ContactsContract.Contacts.CONTENT_URI, ContactsContract.Contacts.CONTENT_TYPE);
+        List<ResolveInfo> candidates = pm.queryIntentActivities(view, PackageManager.MATCH_DEFAULT_ONLY);
+        if (candidates == null) return null;
+        Target fallback = null;
+        for (ResolveInfo ri : candidates) {
+            if (ri == null || ri.activityInfo == null || ri.activityInfo.packageName == null) continue;
+            String pkg = ri.activityInfo.packageName;
+            if (isResolverPackage(pkg)) continue;
+            Target target = new Target(new Intent(view).setComponent(new ComponentName(pkg, ri.activityInfo.name)), pkg);
+            if (pkg.contains("contacts")) return target;
+            if (fallback == null) fallback = target;
+        }
+        return fallback;
+    }
+
     /** Picks an exported activity for the intent, skipping the framework resolver/chooser. */
     private static Target resolveExplicit(PackageManager pm, Intent base) {
         List<ResolveInfo> candidates = pm.queryIntentActivities(base, PackageManager.MATCH_DEFAULT_ONLY);
         if (candidates == null) return null;
         for (ResolveInfo ri : candidates) {
-            if (ri == null || ri.activityInfo == null) continue;
+            if (ri == null || ri.activityInfo == null || ri.activityInfo.packageName == null) continue;
             String pkg = ri.activityInfo.packageName;
-            if ("android".equals(pkg) || pkg.startsWith("com.android.internal")) continue;
+            if (isResolverPackage(pkg)) continue;
             Intent launch = new Intent(base).setComponent(new ComponentName(pkg, ri.activityInfo.name));
             return new Target(launch, pkg);
         }
         return null;
+    }
+
+    private static boolean isResolverPackage(String pkg) {
+        return "android".equals(pkg)
+                || pkg.startsWith("com.android.internal")
+                || "com.android.intentresolver".equals(pkg)
+                || "com.google.android.intentresolver".equals(pkg);
     }
 
     /** Our package (for the lock task home) plus every resolved, enabled whitelist package. Cached. */
